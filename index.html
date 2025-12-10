@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKP - Fakultas Ilmu Politik dan Komunikasi</title>
+    <link rel="icon" type="image/png" href="LG_SKP.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: relative;
+            color: white;
+            padding: 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+            height: 500px;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('BG_WEB.WEBP');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: brightness(0.5);
+            z-index: 0;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(30, 60, 114, 0.9) 0%, transparent 100%);
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-content {
+            text-align: center;
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            width: 90%;
+            max-width: 1200px;
+        }
+
+        .header-content h1 {
+            animation: fadeInUp 1.2s ease-out forwards;
+            opacity: 0;
+        }
+
+        .header-content h2 {
+            animation: fadeInUp 1.4s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        .header-content p {
+            animation: fadeInUp 1.6s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+        }
+
+        .header h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            opacity: 0.98;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+        }
+
+        .nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1rem 2rem;
+        }
+
+        .nav-link {
+            padding: 0.75rem 1.5rem;
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 4rem 0;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section:nth-child(even) {
+            background: white;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #1e3c72;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #1e3c72, #2a5298);
+            border-radius: 2px;
+        }
+
+        .content-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .content-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .content-box h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .content-box p, .content-box li {
+            color: #555;
+            margin-bottom: 0.8rem;
+            text-align: justify;
+        }
+
+        .content-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .content-box li::before {
+            content: "✓";
+            color: #2a5298;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #e9ecef;
+            transition: background 0.3s ease;
+        }
+
+        tr:hover td {
+            background: #f8f9fa;
+        }
+
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1e3c72, #2a5298);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .action-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            border-color: #2a5298;
+        }
+
+        .action-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .action-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 60, 114, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            border-left: 5px solid #ff9800;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .highlight-box strong {
+            color: #e65100;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                height: 400px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header h2 {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                padding: 0.5rem 1rem;
+            }
+
+            .action-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>UNIVERSITAS NUSA JAYA</h1>
+            <h2>Fakultas Ilmu Politik dan Komunikasi</h2>
+            <p style="margin-top: 1rem; font-size: 1.1rem; opacity: 0.95; text-shadow: 2px 2px 6px rgba(0,0,0,0.5);">Sistem Satuan Kredit Partisipatif (SKP)</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#fakultas" class="nav-link">Tentang Fakultas</a>
+            <a href="#skp" class="nav-link">Tentang SKP</a>
+            <a href="#tujuan" class="nav-link">Tujuan SKP</a>
+            <a href="#ketentuan" class="nav-link">Ketentuan</a>
+            <a href="#submenu" class="nav-link">Layanan SKP</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="fakultas" class="section">
+            <div class="container">
+                <h2 class="section-title">Tentang Fakultas</h2>
+                <div class="content-box">
+                    <p>Fakultas Ilmu Politik dan Komunikasi Universitas Nusa Jaya merupakan pusat pengembangan ilmu pengetahuan yang menekankan keseimbangan antara kecerdasan akademik, kepekaan sosial, serta kemampuan komunikasi yang efektif. Fakultas ini hadir dengan komitmen mencetak lulusan yang kritis, kreatif, adaptif, dan memiliki karakter kuat dalam menghadapi dinamika sosial dan politik, baik di tingkat nasional maupun global.</p>
+                    <p>Melalui lingkungan belajar yang inklusif dan kolaboratif, Fakultas Ilmu Politik dan Komunikasi memberikan ruang bagi mahasiswa untuk mengeksplorasi potensi diri—baik dalam akademik maupun kegiatan pengembangan diri.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skp" class="section">
+            <div class="container">
+                <h2 class="section-title">Satuan Kredit Partisipatif (SKP)</h2>
+                <div class="content-box">
+                    <p>Satuan Kredit Partisipatif (SKP) adalah program pengembangan diri yang dirancang untuk meningkatkan partisipasi mahasiswa dalam berbagai kegiatan non-akademik di lingkungan fakultas. Program ini bertujuan memperkuat bonding antar mahasiswa, memperluas pengalaman sosial, dan mengembangkan kecerdasan emosional.</p>
+                    <p>SKP menekankan bahwa kuliah bukan hanya tentang kemampuan akademik, tetapi juga pembentukan karakter: tanggung jawab, kerja sama, kepemimpinan, empati, hingga kreativitas sosial. Dengan demikian, lulusan Universitas Nusa Jaya tidak hanya memiliki <strong>hard skills</strong> yang matang tetapi juga <strong>soft skills</strong> yang kokoh untuk menghadapi tantangan dunia kerja dan kehidupan bermasyarakat.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tujuan" class="section">
+            <div class="container">
+                <h2 class="section-title">Tujuan SKP</h2>
+                <div class="content-box">
+                    <h3>Program SKP Fakultas Ilmu Politik dan Komunikasi bertujuan untuk:</h3>
+                    <ul>
+                        <li>Meningkatkan keikutsertaan mahasiswa dalam kegiatan kemahasiswaan</li>
+                        <li>Membentuk kedekatan (bonding) antar mahasiswa lintas angkatan dan program studi</li>
+                        <li>Mengembangkan kecerdasan sosial dan emosional mahasiswa</li>
+                        <li>Menanamkan nilai tanggung jawab, kolaborasi, serta empati dalam kehidupan kampus</li>
+                        <li>Memberikan pengalaman non-akademik yang relevan sebagai bekal profesional</li>
+                        <li>Menghasilkan lulusan yang adaptif, komunikatif, dan siap menghadapi dinamika dunia luar</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="ketentuan" class="section">
+            <div class="container">
+                <h2 class="section-title">Ketentuan SKP</h2>
+                
+                <div class="highlight-box">
+                    <strong>KEWAJIBAN PEMENUHAN SKP</strong>
+                    <p style="margin-top: 0.5rem;">Mahasiswa Fakultas Ilmu Politik dan Komunikasi <strong>wajib mengumpulkan minimal 500 poin SKP</strong> selama masa studi semester 1-7.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Poin SKP Berdasarkan Kegiatan Fakultas</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Kegiatan</th>
+                                    <th>Poin SKP</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>HUT Fakultas</td>
+                                    <td><strong>100 poin</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Seminar Fakultas</td>
+                                    <td><strong>30 poin / pertemuan</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Peserta Perlombaan Fakultas</td>
+                                    <td><strong>10 poin</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h3>Equivalensi SKP - Seminar</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Jenis Sertifikat</th>
+                                    <th>Equivalensi SKP</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Peserta Seminar Internasional</td>
+                                    <td><strong>20 SKP</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Peserta Seminar Nasional</td>
+                                    <td><strong>10 SKP</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Narasumber Seminar Internasional</td>
+                                    <td><strong>25 SKP</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Narasumber Seminar Nasional</td>
+                                    <td><strong>15 SKP</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <h3>Equivalensi SKP - Perlombaan</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Jenis Kegiatan</th>
+                                    <th>Equivalensi SKP</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Peserta Lomba Tingkat Internasional</td>
+                                    <td><strong>10 SKP</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Peserta Lomba Tingkat Nasional</td>
+                                    <td><strong>5 SKP</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Peserta Lomba Tingkat Wilayah</td>
+                                    <td><strong>2 SKP</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Juara Lomba Tingkat Internasional</td>
+                                    <td><strong>30 SKP</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Juara Lomba Tingkat Nasional</td>
+                                    <td><strong>20 SKP</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Juara Lomba Tingkat Wilayah</td>
+                                    <td><strong>10 SKP</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="submenu" class="section">
+            <div class="container">
+                <h2 class="section-title">Layanan SKP</h2>
+                <div class="action-cards">
+                    <div class="action-card">
+                        <h3>📄 Unduh Berkas SKP</h3>
+                        <p>Unduh formulir resmi, panduan, dan lembar verifikasi SKP</p>
+                        <a href="https://drive.google.com/drive/folders/13itL4StuFuNSuUIB_K6wgo4RULhih8OZ?usp=sharing" class="btn">Unduh Sekarang</a>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>📋 Syarat & Ketentuan</h3>
+                        <p>Penjelasan lengkap mengenai batasan kegiatan, cara pengisian poin, serta syarat kelulusan</p>
+                        <a href="https://drive.google.com/drive/folders/1pgarKqxGe08fjgACo7yy4sl7BRvGl5Zl?usp=sharing" class="btn">Lihat Detail</a>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>✅ Pengumpulan SKP</h3>
+                        <p>Upload seluruh bukti kegiatan dan formulir rekap bagi mahasiswa yang telah mencapai minimal 500 poin</p>
+                        <a href="https://drive.google.com/drive/folders/1BWqQQhWnwNIZP0RC1O6ZgPGSsq1G26mG?usp=sharing" class="btn">Upload Berkas</a>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>🏆 Sertifikat Equivalent</h3>
+                        <p>Upload sertifikat resmi untuk mengonversi kegiatan eksternal menjadi poin SKP</p>
+                        <a href="https://drive.google.com/drive/folders/1f0OPb8kkT3-9GG4ShmJCpgkQMYI--xZB?usp=sharing" class="btn">Upload Sertifikat</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Fakultas Ilmu Politik dan Komunikasi - Universitas Nusa Jaya</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Sistem Satuan Kredit Partisipatif (SKP)</p>
+        </div>
+    </footer>
+
+    <div class="scroll-to-top" id="scrollToTop">
+        ↑
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-box, .action-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
